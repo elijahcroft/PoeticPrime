@@ -143,3 +143,8 @@ digits. The [benchmarks](benchmark/) estimate how much computing that would take
 - The poetry model is trained on Walt Whitman's *Leaves of Grass*, which is in the public domain,
   using the text from NLTK's Gutenberg corpus.
 - The search for the poetry prime used [PRST](https://github.com/patnashev/prst) by Pavel Atnashev.
+
+## License
+
+Released under the [MIT License](LICENSE). The names dataset in `source/data/` keeps its own
+[MIT license and copyright notice](source/data/LICENSE).
