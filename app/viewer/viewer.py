@@ -1,4 +1,4 @@
-"""A live window onto the prime search. Double-click "Watch the search.bat" to open it.
+"""A live window onto the prime search. Open it with "Watch the search.bat", or watch.sh on Linux.
 
 It only reads the search's files and never writes to them, so it can be opened and closed at any
 time. The page is served to this PC only (127.0.0.1) and nothing uses the internet. It stops by
@@ -10,6 +10,7 @@ import json
 import math
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import threading
@@ -60,6 +61,13 @@ class Search:
                 self.results.append([int(part[0]), part[1], round(float(part[2]), 1), part[3]])
 
     def running(self):
+        if os.name != 'nt':  # the Linux search leaves its process number in a file
+            try:
+                note = self.dir / 'running.pid'
+                self.app_started = note.stat().st_mtime
+                return b'primesearch.py' in pathlib.Path('/proc', note.read_text().strip(), 'cmdline').read_bytes()
+            except OSError:
+                return False
         kernel = ctypes.windll.kernel32
         kernel.OpenMutexW.restype = ctypes.c_void_p
         handle = kernel.OpenMutexW(0x00100000, False, 'primesearch-one-at-a-time')
@@ -132,6 +140,11 @@ class Page(BaseHTTPRequestHandler):
 
 
 def open_window(url):
+    for name in ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser'):
+        if os.name != 'nt' and shutil.which(name):
+            subprocess.Popen([name, '--app=' + url, '--window-size=1280,860'], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return
     for base in ('ProgramFiles(x86)', 'ProgramFiles', 'LocalAppData'):
         for name in (r'Microsoft\Edge\Application\msedge.exe', r'Google\Chrome\Application\chrome.exe'):
             exe = pathlib.Path(os.environ.get(base, '')) / name
@@ -150,7 +163,7 @@ def main():
     url = f'http://127.0.0.1:{a.port}/'
     try:
         server = ThreadingHTTPServer(('127.0.0.1', a.port), Page, bind_and_activate=False)
-        server.allow_reuse_address = False  # on Windows, reuse would let two copies share the port
+        server.allow_reuse_address = os.name != 'nt'  # on Windows, reuse would let two copies share the port
         server.server_bind()
         server.server_activate()
     except OSError:  # already open: show another window onto the same view

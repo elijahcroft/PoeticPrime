@@ -21,6 +21,7 @@ and almost certainly no longer prime.
 | Poetry prime | 26,950 digits, proven. 13,608-weight Whitman poet | `poetry-prime/` |
 | Whitman II | **Search running.** 52,304-weight poet, prime will be 94,978 digits | `app/search/` |
 | Windows search app | Double-click, resumes after closing, random order so PCs can share a job | `app/` |
+| Linux search | Same job, same files. Tested on Windows with a known prime; not yet run on Linux | `app/linux/`, packed as `app/primesearch-linux.tar.gz` |
 | Live view of the search | Star map, the numbers being tested, and the poet's own lines. Reads files only | `app/Watch the search.bat`, `app/viewer/` |
 | PRST for Windows | Cross-compiled from PRST 15.0.2037; matches the Linux build exactly | `app/search/prst.exe` |
 | Speed tests | PRST against my own code, cloud and home PC | `benchmark/` |
@@ -126,7 +127,7 @@ None of this project runs into a safety limit, and nothing here needs to get aro
 that matter are about other people's rights, and the project is stronger for keeping them:
 
 - **PRST has no stated license.** Don't publish or share `prst.exe`, `prst-linux.gz` or
-  `primesearch-app.zip` until its author agrees. They are in `.gitignore`.
+  `primesearch-app.zip` or `primesearch-linux.tar.gz` until its author agrees. They are in `.gitignore`.
 - **Only put a model in a prime if its license allows it.** Check the TinyStories dataset's license
   before publishing a model trained on it.
 - **Volunteers should know what the app does**: it uses the processor flat out at low priority,

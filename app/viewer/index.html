@@ -173,7 +173,7 @@ function words(){
  while(ol.children.length>k)ol.lastChild.remove();
  while(ol.children.length<k){const li=document.createElement('li');li.innerHTML='<b></b><span></span><i></i><span></span>';ol.append(li)}
  S.active.forEach((a,i)=>{const[b,d]=ol.children[i].children,m=document.createElement('span');m.textContent=S.head+'…';b.textContent=a[0];d.replaceChildren(m,ending(a[1]))});
- const note=S.found?S.found.split('\n').slice(1).join('\n').trim():S.running?'':'Double-click primesearch.exe to carry on.';
+ const note=S.found?S.found.split('\n').slice(1).join('\n').trim():S.running?'':'Start the search again to carry on.';
  $('news').textContent=note;$('news').hidden=!note;
 }
 async function poll(){

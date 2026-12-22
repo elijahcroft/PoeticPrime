@@ -3,13 +3,29 @@
 `search/` is the ready-to-run Windows search. Double-click `primesearch.exe` inside it.
 `primesearch-app.zip` is a clean copy of the same folder, for other PCs.
 
-**Not in the public repository:** `prst.exe`, `libgmp-gw1.dll` and the zip, because PRST has no stated
-license. Without the first two the search can't run from a fresh copy; "How prst.exe was built" below
+**Not in the public repository:** `prst.exe`, `libgmp-gw1.dll` and the packages for other PCs, because PRST
+has no stated license. Without the first two the search can't run from a fresh copy; "How prst.exe was built" below
 says where they come from.
+
+## Linux
+
+`linux/` holds the same search for 64-bit Intel and AMD Linux PCs, written in Python with no packages
+to install. `python linux/pack.py` builds `primesearch-linux.tar.gz`, a ready-to-run copy with PRST and
+the live view. On the Linux PC:
+
+```
+tar xzf primesearch-linux.tar.gz
+cd primesearch
+./start.sh --check    # first time: repeats one test from the first PC and compares the answers
+./start.sh            # start or carry on; Ctrl+C stops it
+./watch.sh            # live view, in a second terminal
+```
+
+Before each start it checks PRST on a known prime and a known non-prime.
 
 ## Watching the search
 
-Double-click `Watch the search.bat` for a live picture of it. Needs Python 3, but no packages and no
+Double-click `Watch the search.bat` (on Linux, run `./watch.sh`) for a live picture of it. Needs Python 3, but no packages and no
 internet. It only reads the search's files, so open and close it whenever you like.
 
 - **The map:** each speck is one of the 641,527 candidates. Tested ones are bright stars, and the

@@ -37,3 +37,6 @@ app/primesearch-app.zip
 app/search/work/
 app/search/order.txt
 app/search/results.csv
+
+# Contains PRST (see NOTES.md); built by app/linux/pack.py
+app/primesearch-linux.tar.gz
