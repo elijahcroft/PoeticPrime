@@ -23,3 +23,17 @@ benchmark/gmp-timing
 
 # Input to prepare.py
 poetry-prime/source/whitman-leaves.txt
+
+# Big model training: downloaded data and results (large)
+big-model/data/
+big-model/out/
+
+# Not ours to redistribute until PRST's author agrees (see NOTES.md)
+app/search/prst.exe
+app/search/libgmp-gw1.dll
+app/primesearch-app.zip
+
+# Written by the search app on each PC
+app/search/work/
+app/search/order.txt
+app/search/results.csv

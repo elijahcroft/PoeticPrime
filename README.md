@@ -102,6 +102,9 @@ Run the same script in `poetry-prime/source` for the second prime.
 | [`source/`](source/) | How the first prime was made |
 | [`poetry-prime/`](poetry-prime/) | The 26,950-digit prime, the script that runs it, and how it was made |
 | [`benchmark/`](benchmark/) | Speed tests for a much larger prime |
+| [`app/`](app/) | Windows search app, now searching for a third prime (a 52,304-weight poet) |
+| [`big-model/`](big-model/) | Training script for a 589,824-weight story model, to test a much bigger prime |
+| [`NOTES.md`](NOTES.md) | Project log: what was learned, cost estimates and next steps |
 
 ## Rebuilding from scratch
 
@@ -128,8 +131,9 @@ Retraining the model, or compressing with a different version of `zopfli`, produ
 
 ## What comes next
 
-The next goal is a prime containing a 260,000-parameter open-weight model, at roughly 470,000
-digits. The [benchmarks](benchmark/) estimate how much computing that would take.
+A third prime, about 95,000 digits with a 52,304-weight poet inside, is being searched for now.
+The longer goal is a million-digit prime holding a model of about 600,000 weights, big enough for
+the list of the 5,000 largest known primes. See [NOTES.md](NOTES.md) for the plan and estimates.
 
 ## Background and credits
 
@@ -148,3 +152,4 @@ digits. The [benchmarks](benchmark/) estimate how much computing that would take
 
 Released under the [MIT License](LICENSE). The names dataset in `source/data/` keeps its own
 [MIT license and copyright notice](source/data/LICENSE).
+

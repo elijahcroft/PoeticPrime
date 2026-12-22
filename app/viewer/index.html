@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime search</title>
+<style>
+:root{color-scheme:dark;--night:#0a1d22;--ink:#f1f0e4;--soft:#a9c0bd;--far:#7c9b9b;--line:#24434a;--live:#ff8f70;--gold:#ffe07d;
+ --serif:"Sitka Banner","Sitka Display",Constantia,Georgia,serif;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.4 var(--sans);overflow-x:clip}
+main{display:grid;grid-template-columns:min(100vh,64vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:560px}
+#sky{position:relative;aspect-ratio:1;width:100%;align-self:center}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+section{min-height:0;display:flex;flex-direction:column;gap:18px;padding:26px clamp(16px,3vw,48px) 24px 12px}
+h1{font:600 clamp(26px,2.2vw,34px)/1.1 var(--serif);margin:0}
+#poem{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.55em;overflow:hidden;font:italic 400 clamp(24px,2.3vw,42px)/1.22 var(--serif)}
+#poem p{margin:0;transition:color 1.2s;color:var(--far);flex:none}
+#poem p:nth-last-child(2){color:var(--soft)}
+#poem p:last-child{color:var(--ink)}
+#poem p span+span{color:transparent}
+dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:0}
+dl div{display:flex;flex-direction:column-reverse}
+dt{font-size:14px;color:var(--soft)}
+dd{margin:0;font:600 clamp(26px,2.3vw,36px)/1.15 var(--serif);white-space:nowrap}
+#luck{color:var(--live)}
+h2{font:600 18px/1.3 var(--sans);margin:0}
+.note{margin:2px 0 8px;font-size:14px;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:1em auto minmax(0,1fr) 2.8em;gap:12px;align-items:center;height:24px;font-variant-numeric:tabular-nums}
+ol b{color:var(--live)}
+ol span span{color:var(--far)}
+ol i{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+ol i::before{content:"";display:block;height:100%;background:var(--live);border-radius:3px;transform-origin:left;transform:scaleX(var(--p,0))}
+ol li>:last-child{text-align:right;color:var(--soft)}
+#news{margin:0;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+#marks{display:block;width:100%;height:24px;flex:none}
+.found h1{color:var(--gold);font-size:clamp(38px,4vw,60px)}
+[hidden]{display:none!important}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}section{padding:4px 16px 28px}#poem{flex:none;height:300px}}
+</style>
+</head>
+<body>
+<main>
+ <div id="sky" role="img" aria-label="Map of every candidate number. Bright stars have been tested, and the numbered ones are being tested now."><canvas id="stars"></canvas><canvas id="live"></canvas></div>
+ <section>
+  <h1 id="name">Prime search</h1>
+  <div id="poem"></div>
+  <div id="now"><h2>Being tested now</h2><p class="note" id="about"></p><ol id="tests"></ol></div>
+  <p id="news" hidden></p>
+  <dl>
+   <div><dt>tests</dt><dd id="done">–</dd></div>
+   <div><dt>chance so far</dt><dd id="luck">–</dd></div>
+   <div><dt>average wait</dt><dd id="wait">–</dd></div>
+  </dl>
+  <canvas id="marks" role="img" aria-label="The remainder left by each recent test, newest first"></canvas>
+ </section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US'),TAU=Math.PI*2;
+const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();
+const NIGHT=col('--night'),INK=col('--ink'),SOFT=col('--soft'),LINE=col('--line'),LIVE=col('--live'),GOLD=col('--gold');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S=null,results=[],cand=null,dust=null,labels={},blooms=[],comets=[],clock=0,size=0,dpr=1,hit=null,pace=0,drawn=0;
+
+// Sacks spiral: candidate c sits at radius √c and goes once around for every whole step of √c.
+const place=c=>{const q=Math.sqrt(c),r=q/Math.sqrt(S.largest)*size*.455,a=TAU*(q%1);return[size/2+r*Math.cos(a),size/2-r*Math.sin(a)]};
+const ending=c=>(((BigInt(S.tail[0])+BigInt(c))*BigInt(S.tail[1])+1n)%10n**10n).toString().padStart(10,'0');
+const span=s=>s<5400?fmt(s/60)+' min':s<172800?(s/3600).toFixed(s<36000?1:0)+' hours':(s/86400).toFixed(1)+' days';
+const prime=r=>r[1]==='PRIME',ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
+const bits=r=>{const h=prime(r)?'0000000000000001':r[1].padStart(16,'0');return Array.from({length:64},(_,b)=>parseInt(h[b>>2],16)>>(3-b%4)&1)};
+const luck=()=>1-Math.exp(-results.length/S.expected);
+const share=e=>pace?Math.min(.98,Math.max(0,e/pace)):0;
+const dot=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+
+function specks(){                                // the 641,527 candidates; only drawn again when the size changes
+ dust=document.createElement('canvas');dust.width=dust.height=size;if(!cand)return;
+ const n=new Uint8Array(size*size);for(const c of cand){const[x,y]=place(c);n[(y|0)*size+(x|0)]++}
+ const g=dust.getContext('2d'),im=g.createImageData(size,size),d=im.data,per=Math.max(1,cand.length/(.65*size*size));
+ for(let i=0;i<n.length;i++)if(n[i]){const X=i%size/size-.38,Y=i/size/size-.32,far=Math.min(1,Math.hypot(X,Y)/.72),v=n[i]/per,k=i*4;
+  d[k]=168-92*far;d[k+1]=200-62*far;d[k+2]=184-24*far;d[k+3]=Math.min(225,(12+30*v*v)*(1.5-1.1*far))}
+ g.putImageData(im,0,0);
+}
+function sky(resized){                            // the still layer: drawn when a test finishes
+ if(!S)return;
+ if(resized||!dust){dpr=Math.min(2,devicePixelRatio||1);size=Math.round($('sky').clientWidth*dpr);for(const id of['stars','live'])$(id).width=$(id).height=size;specks();names()}
+ const g=$('stars').getContext('2d');g.clearRect(0,0,size,size);g.drawImage(dust,0,0);
+ const near=results.slice(-400).map(r=>place(r[0]));    // each star joins its nearest neighbor, which makes constellations
+ g.strokeStyle=SOFT;g.globalAlpha=.34;g.lineWidth=dpr;g.beginPath();
+ near.forEach((p,i)=>{let best=null,m=1e9;near.forEach((o,j)=>{const d=(o[0]-p[0])**2+(o[1]-p[1])**2;if(j!==i&&d<m){m=d;best=o}});if(best){g.moveTo(...p);g.lineTo(...best)}});g.stroke();
+ results.forEach((r,i)=>{const[x,y]=place(r[0]),R=(i<results.length-9?1.8:2.8)*dpr;g.fillStyle=INK;g.globalAlpha=.2;dot(g,x,y,R*2.6);g.globalAlpha=1;dot(g,x,y,R)});
+ g.lineWidth=2*dpr;g.strokeStyle=LINE;g.beginPath();g.arc(size/2,size/2,size*.475,0,TAU);g.stroke();
+ g.lineWidth=4*dpr;g.lineCap='round';g.strokeStyle=LIVE;g.beginPath();g.arc(size/2,size/2,size*.475,-TAU/4,-TAU/4+TAU*luck());g.stroke();
+}
+function names(){                                 // put each number beside its star, where it covers nothing
+ labels={};if(!S||!size)return;
+ const W=12*dpr,H=18*dpr,G=19*dpr,taken=S.active.map(a=>{const[x,y]=place(a[1]);return[x-14*dpr,y-14*dpr,28*dpr,28*dpr]});
+ for(const[,c]of S.active){const[x,y]=place(c);let pick=null,least=1e9;
+  for(const b of[[x+G,y-H/2,W,H],[x-G-W,y-H/2,W,H],[x-W/2,y+G,W,H],[x-W/2,y-G-H,W,H],[x+G*.8,y+G*.6,W,H],[x-G*.8-W,y+G*.6,W,H]]){
+   if(b[0]<0||b[1]<0||b[0]+W>size||b[1]+H>size)continue;
+   const over=taken.reduce((s,t)=>s+Math.max(0,Math.min(b[0]+W,t[0]+t[2])-Math.max(b[0],t[0]))*Math.max(0,Math.min(b[1]+H,t[1]+t[3])-Math.max(b[1],t[1])),0);
+   if(over<least){least=over;pick=b}}
+  if(pick){taken.push(pick);labels[c]=pick}}
+}
+function text(g,s,b,x){g.font=`600 ${15*dpr}px "Segoe UI",sans-serif`;g.textBaseline='middle';g.textAlign=b[0]>x?'left':b[0]+b[2]<x?'right':'center';
+ const X=b[0]>x?b[0]:b[0]+b[2]<x?b[0]+b[2]:b[0]+b[2]/2,Y=b[1]+b[3]/2;g.lineWidth=5*dpr;g.lineJoin='round';g.strokeStyle=NIGHT;g.strokeText(s,X,Y);g.fillStyle=INK;g.fillText(s,X,Y)}
+
+function pattern(g,b,t){                          // a finished test's 64-bit remainder unfolds out of its star
+ const[x,y]=place(b.r[0]),k=ease((t-b.t)/.9)*(1-ease((t-b.t-4.2)/.9)),q=9.5*dpr,h=4.6*q,X=Math.min(size-h,Math.max(h,x)),Y=Math.min(size-h,Math.max(h,y));
+ if(k<=0)return;const cx=x+(X-x)*k,cy=y+(Y-y)*k;
+ g.globalAlpha=.82*k;g.fillStyle=NIGHT;g.beginPath();g.roundRect(cx-h*k,cy-h*k,2*h*k,2*h*k,8*dpr);g.fill();
+ b.bits.forEach((on,i)=>{const c=(on?q*.8:q*.2)*k;g.globalAlpha=on?k:.5*k;g.fillStyle=on?(prime(b.r)?GOLD:INK):SOFT;g.fillRect(cx+(i%8-3.5)*q*k-c/2,cy+((i>>3)-3.5)*q*k-c/2,c,c)});g.globalAlpha=1;
+}
+function comet(g,m,t){                            // the same worker leaves for its next number
+ const k=(t-m.t)/1.9,a=place(m.from),b=place(m.to),mid=[(a[0]+b[0])/2+(b[1]-a[1])*.22,(a[1]+b[1])/2-(b[0]-a[0])*.22];
+ const at=u=>{u=ease(u);return[0,1].map(i=>(1-u)**2*a[i]+2*u*(1-u)*mid[i]+u*u*b[i])};
+ g.strokeStyle=g.fillStyle=LIVE;g.lineCap='round';
+ for(let i=0;i<14;i++){const u=k-i*.018;if(u<0||u>1)continue;const p=at(u),o=at(Math.max(0,u-.018));g.globalAlpha=(1-i/14)*.9;g.lineWidth=(5-i*.3)*dpr;g.beginPath();g.moveTo(...p);g.lineTo(...o);g.stroke()}g.globalAlpha=1;
+}
+function frame(){
+ if(S&&size&&performance.now()-drawn>13){                  // at most about 70 frames a second, however fast the screen
+  drawn=performance.now();
+  const g=$('live').getContext('2d'),t=performance.now()/1000,now=S.now+t-clock;g.clearRect(0,0,size,size);
+  if(!calm)for(let i=0;i<9&&results.length;i++){       // a few tested stars twinkle
+   const n=Math.floor(t/1.8+i/9),r=results[(n*7919+i*104729)%results.length],[x,y]=place(r[0]),k=Math.sin(Math.PI*((t/1.8+i/9)%1)),L=11*k*dpr;
+   g.globalAlpha=.8*k;g.strokeStyle=INK;g.lineWidth=1.2*dpr;g.beginPath();g.moveTo(x-L,y);g.lineTo(x+L,y);g.moveTo(x,y-L);g.lineTo(x,y+L);g.stroke()}
+  g.globalAlpha=1;blooms=blooms.filter(b=>t-b.t<5.2);comets=comets.filter(m=>t-m.t<2.2);
+  for(const[slot,c,began]of S.active){
+   if(comets.some(m=>m.to===c&&t-m.t<1.6))continue;
+   const[x,y]=place(c),p=share(now-began),R=13*dpr;
+   g.fillStyle=LIVE;                              // motes fall in toward the star as its test nears the end
+   for(let i=0;i<16;i++){const a=i*2.4+slot+(calm?0:t*(.35+p*1.5)),far=(R+(8+30*((i*.618)%1))*(1-p)*dpr);g.globalAlpha=.35+.5*p;dot(g,x+far*Math.cos(a),y+far*Math.sin(a),1.5*dpr)}
+   g.globalAlpha=.16+.14*p;dot(g,x,y,R*1.25);g.globalAlpha=1;dot(g,x,y,(3+2.5*p)*dpr);
+   g.lineWidth=2.5*dpr;g.strokeStyle=LINE;g.beginPath();g.arc(x,y,R,0,TAU);g.stroke();
+   g.strokeStyle=LIVE;g.beginPath();g.arc(x,y,R,-TAU/4,-TAU/4+TAU*p);g.stroke();
+  }
+  for(const[slot,c]of S.active)if(labels[c]&&!comets.some(m=>m.to===c&&t-m.t<1.6))text(g,slot,labels[c],place(c)[0]);
+  if(!calm)for(const m of comets)comet(g,m,t);
+  for(const b of blooms)pattern(g,b,t);
+  const h=hit===null?null:results[results.length-1-hit];
+  if(h){const[x,y]=place(h[0]),b=[x+(x>size*.8?-118:20)*dpr,y-9*dpr,98*dpr,18*dpr];g.strokeStyle=INK;g.lineWidth=2.5*dpr;g.beginPath();g.arc(x,y,12*dpr,0,TAU);g.stroke();text(g,'…'+ending(h[0]),b,x)}
+  const win=results.find(prime);
+  if(win){const[x,y]=place(win[0]),b=calm?1:.86+.14*Math.sin(t*1.6);g.fillStyle=GOLD;
+   for(let i=0;i<8;i++){const a=TAU*i/8,L=size*(i%2?.07:.19)*b,w=6*dpr;g.beginPath();g.moveTo(x+L*Math.cos(a),y+L*Math.sin(a));g.lineTo(x+w*Math.cos(a+1.57),y+w*Math.sin(a+1.57));g.lineTo(x+w*Math.cos(a-1.57),y+w*Math.sin(a-1.57));g.fill()}
+   dot(g,x,y,11*dpr)}
+  document.querySelectorAll('#tests li').forEach((li,i)=>{const a=S.active[i];if(!a)return;const e=Math.max(0,now-a[2]),s=fmt(e)+' s';li.children[2].style.setProperty('--p',share(e).toFixed(3));if(li.children[3].textContent!==s)li.children[3].textContent=s});
+ }
+ calm?setTimeout(frame,1000):requestAnimationFrame(frame);
+}
+
+const CELL=3,STEP=8*CELL+7;
+function marks(){
+ const m=$('marks'),w=m.clientWidth,k=Math.min(2,devicePixelRatio||1);m.width=w*k;m.height=m.clientHeight*k;m.per=Math.floor((w+7)/STEP);
+ const g=m.getContext('2d'),most=m.per*Math.floor((m.clientHeight+7)/STEP);g.scale(k,k);
+ for(let i=0;i<Math.min(results.length,most);i++){const r=results[results.length-1-i],x=i%m.per*STEP,y=Math.floor(i/m.per)*STEP;
+  g.fillStyle=prime(r)?GOLD:i===hit?LIVE:INK;g.globalAlpha=prime(r)||i===hit?1:.95-i/most*.6;
+  bits(r).forEach((on,b)=>{if(on)g.fillRect(x+b%8*CELL,y+(b>>3)*CELL,CELL-.5,CELL-.5)})}
+}
+$('marks').onpointermove=e=>{const b=$('marks').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/STEP),i=Math.floor((e.clientY-b.top)/STEP)*$('marks').per+x,n=x<$('marks').per&&i<results.length?i:null;if(n!==hit){hit=n;marks()}};
+$('marks').onpointerleave=()=>{hit=null;marks()};
+
+function words(){
+ const n=results.length,name=S.title.split(':')[0],last=results.slice(-18).map(r=>r[2]),L=100*luck();
+ pace=last.length?last.reduce((a,b)=>a+b)/last.length:0;
+ $('name').textContent=S.found?'Prime found':name;document.body.classList.toggle('found',!!S.found);
+ document.title=S.found?'Prime found!':S.running?`${name}: ${fmt(n)} tests`:`${name}: paused`;
+ $('done').textContent=fmt(n);$('luck').textContent=L.toFixed(L<10?1:0)+'%';
+ $('wait').textContent=S.found?'over':!S.running?'paused':pace&&S.active.length?span(S.expected*pace/S.active.length):'–';
+ const ol=$('tests'),k=S.active.length,count=['','One number','Two numbers','Three numbers','Four numbers','Five numbers','Six numbers','Seven numbers','Eight numbers','Nine numbers'][k]||k+' numbers';
+ $('now').hidden=!k;$('about').textContent=`${count}, ${k>1?'each ':''}${fmt(S.digits)} digits long. The poet is the beginning, the same in all of them. Only the endings differ.`;
+ while(ol.children.length>k)ol.lastChild.remove();
+ while(ol.children.length<k){const li=document.createElement('li');li.innerHTML='<b></b><span></span><i></i><span></span>';ol.append(li)}
+ S.active.forEach((a,i)=>{const[b,d]=ol.children[i].children,m=document.createElement('span');m.textContent=S.head+'…';b.textContent=a[0];d.replaceChildren(m,ending(a[1]))});
+ const note=S.found?S.found.split('\n').slice(1).join('\n').trim():S.running?'':'Double-click primesearch.exe to carry on.';
+ $('news').textContent=note;$('news').hidden=!note;
+}
+async function poll(){
+ try{
+  const s=await(await fetch('/state?since='+results.length)).json(),old=S;clock=performance.now()/1000;
+  if(s.since===0)results=[];const fresh=s.results;results.push(...fresh);S=s;words();
+  if(old)for(const[slot,c]of s.active){const was=old.active.find(a=>a[0]===slot);if(was&&was[1]!==c)comets.push({from:was[1],to:c,t:clock+.5})}
+  names();
+  if(!old){sky(true);marks();fetch('/candidates').then(r=>r.text()).then(t=>{cand=Uint32Array.from(t.trim().split(/\s+/),Number);specks();sky()})}
+  else if(fresh.length){if(fresh.length<30)for(const r of fresh)blooms.push({r,bits:bits(r),t:clock});hit=null;sky();marks()}
+ }catch(e){$('news').textContent='Lost touch with the search. Open this window again.';$('news').hidden=false;if(S)S.active=[]}
+ setTimeout(poll,2000);
+}
+fetch('/verses').then(r=>r.json()).then(v=>{               // the poet writes one letter at a time, so show it that way
+ let i=Math.floor(Math.random()*v.length);
+ const line=whole=>{const p=document.createElement('p'),a=document.createElement('span'),b=document.createElement('span'),s=v[i=(i+1)%v.length];p.append(a,b);$('poem').append(p);while($('poem').children.length>6)$('poem').firstChild.remove();
+  let n=whole||calm?s.length:0;const put=()=>{a.textContent=s.slice(0,n);b.textContent=s.slice(n)};put();if(whole)return;
+  const go=setInterval(()=>{n++;put();if(n>=s.length){clearInterval(go);setTimeout(line,5000)}},70)};
+ if(v.length){for(let k=0;k<4;k++)line(true);line()}
+}).catch(()=>{});
+let again;const watch=new ResizeObserver(()=>{clearTimeout(again);again=setTimeout(()=>{sky(true);marks()},120)});watch.observe($('sky'));watch.observe($('marks'));
+poll();frame();
+}
+</script>
+</body>
+</html>
