@@ -1,0 +1,10 @@
+/home/claude/poet/train.py:47: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if i%2500==2499 or i==N-1:print(name,ph,i+1,'train %.3f val %.3f'%(l,val()),'%.0fs'%(time.time()-t0),flush=True)
+tern 0 2500 train 1.671 val 1.811 245s
+tern 0 5000 train 1.578 val 1.753 473s
+tern 1 2500 train 1.896 val 2.043 706s
+tern 1 5000 train 1.913 val 1.993 913s
+tern 1 7500 train 1.948 val 1.998 1143s
+tern 1 10000 train 1.890 val 1.977 1350s
+tern weights 32648 entropy bytes 6651

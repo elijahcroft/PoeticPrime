@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Third-party binary, not redistributed (see benchmark/README.md)
+benchmark/prst-linux.gz
+
+# PRST progress files
+*.param
+
+# Written by the scripts
+poetry-prime/hidden_program.py
+source/prime.txt
+poetry-prime/source/prime.txt
+poetry-prime/source/M.txt
+poetry-prime/source/work/
+
+# Compiled programs
+source/find
+poetry-prime/source/sieve
+benchmark/gmp-timing
+
+# Input to prepare.py
+poetry-prime/source/whitman-leaves.txt

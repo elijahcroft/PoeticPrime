@@ -1,0 +1,7 @@
+sieved: 22533 candidates of 400000
+100 tests 276s
+200 tests 528s
+300 tests 736s
+400 tests 854s
+500 tests 977s
+FOUND c=9786 after 516 tests 997s
