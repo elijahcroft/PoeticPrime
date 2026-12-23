@@ -105,7 +105,7 @@ class Search:
             return {'title': self.title, 'digits': self.digits, 'expected': self.expected, 'total': self.total,
                     'largest': self.largest, 'head': self.head, 'tail': self.tail, 'now': time.time(), 'running': running,
                     'found': found.read_text() if found.exists() else None,
-                    'active': self.active() if running else [], 'since': since, 'results': self.results[since:]}
+                    'active': self.active() if running and not found.exists() else [], 'since': since, 'results': self.results[since:]}
 
 
 class Page(BaseHTTPRequestHandler):

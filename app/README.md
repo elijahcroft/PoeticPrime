@@ -39,11 +39,12 @@ internet. It only reads the search's files, so open and close it whenever you li
 
 The files are in `viewer/`.
 
-**Current job:** a 52,304-weight, 4-bit poet trained on Walt Whitman's *Leaves of Grass*.
-The prime will have 94,978 digits. About 5,600 tests are expected on average.
+**This job is finished.** It was a 52,304-weight, 4-bit poet trained on Walt Whitman's *Leaves of Grass*.
+Its prime turned up on 22 December 2026, on the 1,675th test, and is in [`whitman-ii/`](../whitman-ii/).
+Running the search again would only look for a second prime holding the same poet.
 
-**When it finds one:** `search/FOUND.txt` appears. The number is then a probable prime and still
-needs its full proof (same method as `poetry-prime/source/finish.py`).
+**When a search finds one:** `search/FOUND.txt` appears. The number is then a probable prime and
+still needs its full proof. For this job, that is `source/finish.py`.
 
 **Before sharing with friends:** PRST's repository states no license, so ask its author,
 Pavel Atnashev (github.com/patnashev/prst), before passing on `prst.exe`.
@@ -54,4 +55,5 @@ MinGW-w64 and linked with LLVM. `source/shim.c` supplies a few Microsoft runtime
 `source/fixlib.py` tidies unused symbols in `gwnum64.lib`. It isn't an official build. It gave the
 same results as the Linux build on known primes and non-primes.
 
-`source/primesearch.cpp` is the search app. The other files there are the poet and its training log.
+`source/primesearch.cpp` is the search app. The other files there are the poet, its
+training log, and `finish.py`, which rebuilds and proves the prime.
