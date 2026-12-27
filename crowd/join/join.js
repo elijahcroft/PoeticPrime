@@ -5,7 +5,7 @@
   const KEY = 'daughter-pages';
   const loadMine = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
   let info, meta, found = new Set(), mine = loadMine();
-  let workers = [], current = null, run = 0, armed = false;
+  let workers = [], current = null, run = 0;
 
   async function json(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
   async function loadFound() {
@@ -49,11 +49,10 @@
 
   async function start() {
     if (!info) return;
-    if (matchMedia('(pointer:coarse)').matches && !armed) { armed = true; $('phone').hidden = false; return; }
     stopAll();
     const me = run;                                      // this search's ticket; any newer click cancels it
     $('start-box').hidden = true; $('done').hidden = true; $('work').hidden = false;
-    $('bar').style.width = '0'; $('detail').textContent = ''; $('status').textContent = 'Opening a page…';
+    $('bar').style.width = '0'; $('detail').textContent = ''; $('status').textContent = 'Opening your page…';
     await loadFound();
     if (me !== run) return;
     mine = loadMine();
@@ -68,7 +67,8 @@
     const n = Math.max(1, Math.min((navigator.hardwareConcurrency || 2) - 1, 8));
     const bitsN = Math.round(((page.byteLength + 3) * 8 + 32) * 1.5);
     const expect = Math.round(bitsN * Math.LN2 / (1.781 * Math.log(65536)));   // typical number of tries
-    $('status').textContent = `Searching page ${k} on ${n} core${n > 1 ? 's' : ''}…`;
+    $('status').textContent = `Your name will go on square ${fmt(k)}.`;
+    $('detail').textContent = 'Looking for its prime…';
     const tests = new Array(n).fill(0), t0 = Date.now();
     for (let i = 0; i < n; i++) {
       const w = new Worker('worker.js');
@@ -77,13 +77,24 @@
         tests[i] = data.tests;
         const total = tests.reduce((a, b) => a + b, 0), secs = (Date.now() - t0) / 1000;
         $('bar').style.width = (100 * (1 - Math.exp(-total / expect))).toFixed(1) + '%';
-        $('detail').textContent = `${fmt(total)} numbers tried, ${Math.round(secs)} s. A page usually takes about ${fmt(expect)} tries; luck decides.`;
+        $('detail').textContent = timeText(total, secs, expect);
         if (data.found) finish({ page: k, c: data.c, digits: data.digits, tests: total, seconds: secs });
       };
       w.postMessage({ k, page: page.slice(0) });
       workers.push(w);
     }
     navigator.getBattery?.().then(b => { if (!b.charging && me === run) $('status').textContent += ' (you are on battery)'; }).catch(() => {});
+  }
+  // Time, not machinery. Luck decides, so the total is a guess, and it never pretends to count down.
+  function timeText(total, secs, expect) {
+    const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    if (secs < 8 || !total) return 'Looking for its prime…';
+    const usual = expect / (total / secs);
+    if (secs < usual * 1.15) {
+      const mins = Math.max(1, Math.round(usual / 60));
+      return `Usually about ${mins} minute${mins > 1 ? 's' : ''} in all, give or take. ${clock(secs)} so far.`;
+    }
+    return `Taking longer than usual: luck decides, and it could finish any moment. ${clock(secs)} so far.`;
   }
   function finish(r) {
     stopAll();
@@ -103,7 +114,13 @@
   }
 
   $('start').onclick = start;
-  $('again').onclick = () => { armed = true; start(); };
+  $('again').onclick = start;
+  $('share').onclick = async () => {
+    const url = location.href.split('#')[0];
+    try { if (navigator.share) { await navigator.share({ title: 'Carry a page of her', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); $('shared').textContent = 'Link copied. Open it on your laptop.'; }
+    catch (e) { $('shared').textContent = 'Open this on your laptop: ' + url; }
+  };
   $('stop').onclick = () => { stopAll(); current = null; $('work').hidden = true; $('start-box').hidden = false; paint(); };
   $('backstop').textContent = C.backstop;
 

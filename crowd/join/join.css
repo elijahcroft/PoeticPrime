@@ -2,6 +2,12 @@
 body{background:linear-gradient(var(--high),var(--low) 90vh) var(--low)}
 #head{padding:clamp(72px,14vh,150px) var(--gap) clamp(32px,6vh,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
 #head>p{max-width:31em;font-size:clamp(18px,1.5vw,21px);line-height:1.45;text-wrap:balance}
+#head>.lead{font:400 clamp(24px,2.4vw,34px)/1.25 var(--set);max-width:22em;margin-top:-4px}
+#head>p+p{margin-top:-10px}
+.calm{font-size:18px}
+.phone{display:none!important}
+@media (pointer:coarse){.phone{display:inline-flex!important}p.phone{display:block!important}.desk{display:none!important}#start{background:none;color:inherit;text-decoration:underline;padding:0 14px;min-height:44px}}
+#shared:empty{display:none}
 #start-box,#work,#done{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,100%)}
 #done h2{font-size:clamp(30px,3.6vw,52px)}
 #done p{max-width:34em;text-wrap:balance}
@@ -13,13 +19,13 @@ body{background:linear-gradient(var(--high),var(--low) 90vh) var(--low)}
 .code{font:400 18px/1.4 "Spline Sans Mono",monospace;padding:12px 18px;background:#fff9;border-radius:8px}
 .code b{font-weight:400;color:var(--red)}
 #shelf{max-width:1080px;margin:auto;padding:0 var(--gap) clamp(48px,9vh,96px)}
-#book{display:grid;grid-template-columns:repeat(63,1fr);gap:3px}
+#book{display:grid;grid-template-columns:repeat(63,1fr);gap:3px;aspect-ratio:63/40;align-content:start}
 #book i{display:block;aspect-ratio:1;background:#2b0a1016;border-radius:1px}
 #book i.f{background:var(--red)}
 #book i.me{background:var(--ink)}
 #book i.now{background:#fff;outline:2px solid var(--red);animation:blink 1s infinite alternate}
 @keyframes blink{to{opacity:.35}}
-.count{margin-top:12px;text-align:center;font-size:16px}
+.count{margin-top:12px;text-align:center;font-size:16px;min-height:1.6em}
 #mine-box{margin-top:40px;text-align:center}#mine-box h2{font-size:clamp(26px,2.4vw,36px);margin-bottom:10px}
 #mine{display:block;width:auto;list-style:none;padding:0;margin:0}
 .plainfoot{height:auto;padding:40px var(--gap) 30px}.plainfoot p{position:static;color:inherit;text-shadow:none}
