@@ -1,7 +1,7 @@
-// Where results live. Change these three lines once ej decides; nothing else needs editing.
+// Where results live. The repository must be public for the progress and the claim button to work.
 window.JOIN = {
-  results: 'found.json',               // later e.g. 'https://raw.githubusercontent.com/OWNER/REPO/main/found.json'
-  claimRepo: '',                       // e.g. 'elijahcroft/daughter-pages' (GitHub issue claims); empty hides the button
-  claimEmail: '',                      // e.g. an address ej reads; empty hides the button
+  results: 'https://raw.githubusercontent.com/elijahcroft/daughter-pages/main/found.json',  // falls back to ./found.json
+  claimRepo: 'elijahcroft/daughter-pages',   // GitHub issue claims; empty hides the button
+  claimEmail: '',                            // an address ej reads; empty hides the button
   backstop: 'January 10',
 };

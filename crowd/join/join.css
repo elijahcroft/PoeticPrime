@@ -14,7 +14,8 @@ a{color:var(--red)}
 .back{font-size:15px}
 .lede{font-size:20px;max-width:34em}
 .small{font-size:14px;opacity:.8}
-#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(7px,1fr));gap:2px;margin:28px 0 8px}
+#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(7px,1fr));gap:2px;margin:36px 0 8px}
+@media (max-width:600px){#book{grid-template-columns:repeat(auto-fill,minmax(4px,1fr));gap:1px}}
 #book i{display:block;aspect-ratio:1;background:rgba(43,10,16,.08);border-radius:1px}
 #book i.f{background:var(--red)}
 #book i.me{background:var(--ink)}
