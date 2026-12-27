@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           N: ${{ github.event.issue.number }}
         run: |
-          [ -s reply.txt ] || echo "Something went wrong checking this claim. ej will look at it by hand." > reply.txt
+          [ -s reply.txt ] || echo "Something went wrong checking this claim. I'll look at it by hand." > reply.txt
           printf '%s\n\n_Checked automatically: the number was rebuilt from OpenAI'"'"'s own file and proven prime._\n' "$(cat reply.txt)" > body.md
           gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file body.md
           gh issue close "$N" --repo "$GITHUB_REPOSITORY"
