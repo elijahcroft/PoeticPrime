@@ -1,6 +1,6 @@
 """Records a claimed page in found.json after proving it. First valid claim for a page wins.
 
-Usage: python claim.py BOOK.bin --page K --c C --by NAME          (an email claim, run by ej)
+Usage: python claim.py BOOK.bin --page K --c C --by NAME          (an email claim, run by the author)
        python claim.py BOOK.bin --issue                            (in the GitHub workflow: reads ISSUE_BODY, ISSUE_USER)
 Prints one line (never an @mention) for the reply and exits 0 if found.json changed, 2 if the page was already found, 1 if rejected.
 """
