@@ -1,6 +1,5 @@
-# Copy to .github/workflows/ in the results repository, next to pages.py, claim.py, manifest.json, found.json
-# and book.bin. Proves each claimed page and records it in found.json. Runs in parallel; each run rebases and
-# re-checks before pushing, so simultaneous claims are never lost, and the earliest issue wins a page.
+# Proves each claimed page and records it in found.json. Runs in parallel; each run resets to the newest
+# found.json and re-checks before pushing, so simultaneous claims are never lost, and the earliest issue wins.
 name: Claim a page
 on:
   issues:
@@ -26,6 +25,7 @@ jobs:
         run: |
           git config user.name "page bot"; git config user.email "actions@users.noreply.github.com"
           for try in 1 2 3 4 5 6 7 8; do
+            rm -f replaced.txt
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
             set +e; python claim.py book.bin --issue > reply.txt; code=$?; set -e
             [ "$code" = 0 ] || break
@@ -44,3 +44,7 @@ jobs:
           printf '%s\n\n_Checked automatically: the number was rebuilt from OpenAI'"'"'s own file and proven prime._\n' "$(cat reply.txt)" > body.md
           gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file body.md
           gh issue close "$N" --repo "$GITHUB_REPOSITORY"
+          if [ -s replaced.txt ]; then
+            tail -n +2 replaced.txt > lost.md
+            gh issue comment "$(head -1 replaced.txt)" --repo "$GITHUB_REPOSITORY" --body-file lost.md
+          fi

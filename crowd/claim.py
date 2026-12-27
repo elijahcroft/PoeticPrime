@@ -39,6 +39,9 @@ for f in found:
             print(f"Page {k} checks out, but {f['by']} claimed it first. Every unfound page is still open: find another!")
             sys.exit(2)
         found.remove(f)
+        if f.get("issue", 10 ** 9) < 10 ** 9:       # tell the later claim, recorded a moment ago, that it lost the race
+            (HERE / "replaced.txt").write_text(f"{f['issue']}\nPage {k} went to an earlier claim, issue #{issue}, which was "
+                                               "checked at the same moment. Sorry! Every unfound page is still open: find another!\n")
         break
 found.append({"page": k, "c": c, "by": by, "issue": issue})
 found.sort(key=lambda f: f["page"])
