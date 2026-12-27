@@ -31,7 +31,7 @@
       li.append(a, ' · ' + signer(m.page));
       if (canSend() && !found.has(m.page) && !(m.sent > Date.now() - 1800000)) {
         const b = document.createElement('button'); b.textContent = m.sent ? 'Send again' : 'Send it';
-        b.onclick = () => send(m, m.name || '').then(paint, () => { b.textContent = "Couldn't send. Try again"; });
+        b.onclick = () => send(m, m.name || '').then(paint, e => { b.textContent = 'Try again'; b.title = e.why || e.message; $('mine-note').textContent = failed(e.why || e.message); });
         li.append(' ', b);
       }
       $('mine').appendChild(li);
@@ -79,19 +79,23 @@
     const msg = { page: m.page, c: m.c };
     if (!m.sent && m.s1) { msg.h1 = await hash(m.s1); msg.h2 = await hash(m.s2); }
     if (name && m.s1) { msg.sealed = await seal(m.page, m.c, name); msg.s1 = m.s1; }
-    const r = await fetch(C.claimTopic, { method: 'POST', body: JSON.stringify(msg) });
-    if (!r.ok) throw new Error('status ' + r.status);
+    let r;
+    try { r = await fetch(C.claimTopic, { method: 'POST', body: JSON.stringify(msg) }); }
+    catch (e) { throw Object.assign(new Error('blocked'), { why: 'this browser or network blocked ntfy.sh, the message service' }); }
+    if (!r.ok) throw Object.assign(new Error('refused'), { why: `the message service answered ${r.status}` });
     mine = loadMine();
     const e = mine.find(x => x.page === m.page);
     if (e) { e.sent = e.sent || Date.now(); if (name) e.name = name; localStorage.setItem(KEY, JSON.stringify(mine)); }
   }
   // Every find goes on the wall by itself, unsigned; the page says so before the search starts.
   async function post(m, tries = 3) {
+    let why = '';
     for (let i = 0; i < tries; i++) {
-      try { await send(m, ''); return true; } catch (e) { await new Promise(ok => setTimeout(ok, 20000)); }
+      try { await send(m, ''); return ''; } catch (e) { why = e.why || e.message; if (i < tries - 1) await new Promise(ok => setTimeout(ok, 15000)); }
     }
-    return false;
+    return why;
   }
+  const failed = why => `Couldn't reach the wall: ${why}. Your page is saved in this browser. An ad blocker or a school or work network can do this: allow ntfy.sh, or try another browser, then tap Send it under Your pages. Signing with GitHub works too.`;
   // Keeps a phone's screen on while it searches; browsers pause pages that are hidden.
   let lock = null;
   async function awake(on) {
@@ -212,7 +216,7 @@
     const easy = canSend();
     $('sign').hidden = !easy; $('gh-line').hidden = easy; $('sign-note').textContent = ''; $('sign-go').disabled = false;
     $('d-sent').textContent = easy ? 'Adding it to the wall…' : '';
-    if (easy) post(m).then(ok => { $('d-sent').textContent = ok ? "It's on its way to the wall, where it shows within about 15 minutes." : "Couldn't reach the wall just now. It's saved in this browser, and Your pages below can send it again."; paint(); });
+    if (easy) post(m).then(why => { $('d-sent').textContent = why ? failed(why) : "It's on its way to the wall, where it usually shows within half an hour."; paint(); });
     gh.classList.toggle('solid', !easy); gh.textContent = easy ? 'Or sign with GitHub, verified' : 'Sign it with my name';
     gh.href = `https://github.com/${C.claimRepo}/issues/new?title=${encodeURIComponent('Page ' + r.page)}&body=${encodeURIComponent(text)}`;
     mail.href = `mailto:${C.claimEmail}?subject=${encodeURIComponent('Page ' + r.page)}&body=${encodeURIComponent(text + 'Name to credit (optional): ')}`;
@@ -231,7 +235,7 @@
       $('sign-note').textContent = "Sent. Your name shows once it's approved.";
     } catch (e) {
       $('sign-go').disabled = false;
-      $('sign-note').textContent = "Couldn't send just now. Try again in a minute.";
+      $('sign-note').textContent = failed(e.why || e.message);
     }
     paint();
   }
