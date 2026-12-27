@@ -67,7 +67,8 @@
     const n = Math.max(1, Math.min((navigator.hardwareConcurrency || 2) - 1, 8));
     const bitsN = Math.round(((page.byteLength + 3) * 8 + 32) * 1.5);
     const expect = Math.round(bitsN * Math.LN2 / (1.781 * Math.log(65536)));   // typical number of tries
-    $('status').textContent = `Your name will go on square ${fmt(k)}.`;
+    $('status').textContent = `Finding page ${fmt(k)}, lit up in the book.`;
+    if (matchMedia('(pointer:coarse)').matches) setTimeout(() => document.querySelector('#book i.now')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 600);
     $('detail').textContent = 'Looking for its prime…';
     const tests = new Array(n).fill(0), t0 = Date.now();
     for (let i = 0; i < n; i++) {
@@ -92,7 +93,7 @@
     const usual = expect / (total / secs);
     if (secs < usual * 1.15) {
       const mins = Math.max(1, Math.round(usual / 60));
-      return `Usually about ${mins} minute${mins > 1 ? 's' : ''} in all, give or take. ${clock(secs)} so far.`;
+      return `On this computer, usually about ${mins} minute${mins > 1 ? 's' : ''} in all, give or take. ${clock(secs)} so far.`;
     }
     return `Taking longer than usual: luck decides, and it could finish any moment. ${clock(secs)} so far.`;
   }
@@ -102,7 +103,7 @@
     if (!mine.some(m => m.page === r.page)) mine.push({ page: r.page, c: r.c, digits: r.digits, when: new Date().toISOString() });
     localStorage.setItem(KEY, JSON.stringify(mine));
     $('work').hidden = true; $('done').hidden = false;
-    $('d-page').textContent = $('d-page2').textContent = r.page;
+    $('d-page').textContent = fmt(r.page); $('d-page2').textContent = r.page;
     $('d-digits').textContent = fmt(r.digits); $('d-tests').textContent = fmt(r.tests);
     $('d-c').textContent = r.c; $('d-what').textContent = describe(r.page);
     const text = `page: ${r.page}\nc: ${r.c}\n`;
@@ -115,6 +116,7 @@
 
   $('start').onclick = start;
   $('again').onclick = start;
+  $('show').onclick = () => document.querySelector('#book i.now')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   $('share').onclick = async () => {
     const url = location.href.split('#')[0];
     try { if (navigator.share) { await navigator.share({ title: 'Carry a page of her', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }

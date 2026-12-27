@@ -25,16 +25,17 @@
 <a id="home" href="../index.html#doors">← Back</a>
 <header id="head">
   <h1>Carry a page of her</h1>
-  <p class="lead">Your browser finds one page of her, in about three minutes, and your name goes on it.</p>
-  <p>Only a small version of her fits in one prime. All of her needs <b id="total">2,499</b>.</p>
+  <p class="lead">Your browser finds one page of her, in about two minutes on a laptop.</p>
+  <p>She's too big for one prime. Cut into <b id="total">2,499</b> pages, all of her fits: one page is one more prime.
+     When yours is found, you can sign it with your name, or leave it unsigned.</p>
 
   <div id="start-box">
+    <p class="calm">Free. Nothing is installed. Close the tab and it stops.</p>
     <div class="row">
-      <button id="share" class="solid phone">Send this to my laptop</button>
-      <button id="start" class="solid" disabled><span class="desk">Find my page</span><span class="phone">Try it here anyway</span></button>
+      <button id="start" class="solid" disabled><span class="desk">Find my page</span><span class="phone">Find my page here</span></button>
+      <button id="share" class="solid phone">Send it to my laptop</button>
     </div>
-    <p class="calm desk">Free. Nothing is installed. Close the tab and it stops.</p>
-    <p class="calm phone">It's quicker on a laptop. Free, nothing is installed, and closing the tab stops it.</p>
+    <p class="small phone">A phone works too, just slower, and it uses battery.</p>
     <p id="shared" class="small" role="status"></p>
     <p class="small"><a id="source" href="https://github.com/elijahcroft/daughter-pages">See the code</a></p>
   </div>
@@ -43,20 +44,20 @@
     <p class="status" id="status">Opening your page…</p>
     <div class="meter"><div id="bar"></div></div>
     <p class="small" id="detail"></p>
-    <button id="stop">Stop</button>
+    <div class="row"><button id="show" class="phone">Show my square</button><button id="stop">Stop</button></div>
   </div>
 
   <div id="done" hidden>
     <h2>Page <span id="d-page"></span> is a prime now.</h2>
     <p>A <b id="d-digits"></b>-digit number, proven prime in your browser after <span id="d-tests"></span> tries. It holds <span id="d-what"></span>.</p>
     <p class="code">page <b id="d-page2"></b> · c = <b id="d-c"></b></p>
-    <p class="small">To put your name on it, send this counter. Anyone can check it in seconds, so it can't be faked.</p>
+    <p class="small">Want your name on it? Sign it with a free GitHub account: the button fills everything in. Or leave it unsigned; it's saved in this browser either way.</p>
     <div class="row">
-      <a id="claim-gh" class="solid" target="_blank" rel="noopener">Claim it on GitHub</a>
-      <a id="claim-mail" class="solid">Claim it by email</a>
+      <a id="claim-gh" class="solid" target="_blank" rel="noopener">Sign it with my name</a>
+      <a id="claim-mail" class="solid">Sign it by email</a>
       <button id="again">Find another</button>
     </div>
-    <p class="small">It's saved in this browser too.</p>
+    <p class="small">Anyone can check your page in seconds, so a signature can't be faked.</p>
   </div>
 </header>
 
