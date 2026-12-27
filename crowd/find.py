@@ -57,7 +57,7 @@ def main():
     t0 = time.time()
     with mp.Pool(workers) as pool:
         for k, c, tests in pool.imap_unordered(search, [(k, book[k * PAGE:(k + 1) * PAGE]) for k in todo]):
-            found.append({"page": k, "c": c, "by": "ej (seed)"})
+            found.append({"page": k, "c": c, "by": "seed"})
             found.sort(key=lambda f: f["page"])
             fj.write_text(json.dumps(found, indent=0) + "\n")
             print(f"page {k}: c = {c} after {tests} tests, {time.time() - t0:.0f} s so far", flush=True)
