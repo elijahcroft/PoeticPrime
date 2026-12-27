@@ -2,69 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carry a page of her</title>
-<meta name="description" content="OpenAI's daughter model, every one of her 638,976 numbers, cut into 2,499 pages. Your browser turns one page into a proven prime.">
+<meta name="description" content="OpenAI's original daughter, all 638,976 of her numbers, in 2,499 pages. Your browser turns one page into its own proven prime.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carry a page of her">
+<meta property="og:description" content="OpenAI's original daughter, in 2,499 pages. Your browser turns one into its own proven prime, and your name goes on it.">
+<!-- Link previews need full web addresses. Change these if the page moves. -->
+<meta property="og:url" content="https://elijahcroft.com/prime/join/">
+<meta property="og:image" content="https://elijahcroft.com/prime/join/still.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffb7a3">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="join.css">
 </head>
 <body>
-<main>
-  <p class="back"><a href="../">← The prime</a> · <a href="../number/">Every digit</a></p>
-
+<a id="home" href="../index.html">← The poet</a>
+<header id="head">
   <h1>Carry a page of her</h1>
-  <p class="lede">OpenAI's original daughter, all 638,976 of her numbers, is cut into <b id="total">2,499</b> pages.
-     Your browser turns one page into its own proven prime. Your name goes on it.</p>
+  <p>The prime on the front page holds a squeezed copy of her. This is the original, all 638,976 of her numbers, cut into <b id="total">2,499</b> pages.
+     Your browser turns one page into its own proven prime, and your name goes on it.</p>
 
-  <section id="start-box">
+  <div id="start-box">
     <button id="start" class="solid" disabled>Find a page</button>
-    <p class="small">Takes a few minutes on a laptop. Uses your processor flat out while this tab is open, and nothing else.
-       Nothing is sent anywhere unless you claim your page. This is not a cryptominer: there is no money in primes.</p>
-    <p id="phone" class="small" hidden>On a phone this drains the battery and gets warm. Tap again if you're sure.</p>
-  </section>
+    <p class="small">A few minutes on a laptop. It works your processor hard while this tab is open, and sends nothing unless you claim your page.</p>
+    <p id="phone" class="small warn" hidden>On a phone this drains the battery and gets warm. Tap again if you're sure.</p>
+  </div>
 
-  <section id="work" hidden>
+  <div id="work" hidden>
     <p class="status" id="status">Opening a page…</p>
     <div class="meter"><div id="bar"></div></div>
     <p class="small" id="detail"></p>
     <button id="stop">Stop</button>
-  </section>
+  </div>
 
-  <section id="done" hidden>
+  <div id="done" hidden>
     <h2>Page <span id="d-page"></span> is a prime now.</h2>
-    <p>A <b id="d-digits"></b>-digit number, proven prime in your browser after <span id="d-tests"></span> tries.
-       It holds <span id="d-what"></span>.</p>
-    <p class="small">To put your name on it, send the counter below. Anyone can check it in seconds, so it can't be faked.</p>
+    <p>A <b id="d-digits"></b>-digit number, proven prime in your browser after <span id="d-tests"></span> tries. It holds <span id="d-what"></span>.</p>
     <p class="code">page <b id="d-page2"></b> · c = <b id="d-c"></b></p>
+    <p class="small">To put your name on it, send this counter. Anyone can check it in seconds, so it can't be faked.</p>
     <div class="row">
-      <a id="claim-gh" class="solid" target="_blank" rel="noopener">Claim with GitHub</a>
-      <a id="claim-mail" class="plain">Claim by email</a>
-      <button id="again" class="plain">Find another</button>
+      <a id="claim-gh" class="solid" target="_blank" rel="noopener">Claim it on GitHub</a>
+      <a id="claim-mail" class="solid">Claim it by email</a>
+      <button id="again">Find another</button>
     </div>
-    <p class="small">Saved in this browser too, so you won't lose it.</p>
-  </section>
+    <p class="small">It's saved in this browser too.</p>
+  </div>
+</header>
 
-  <div id="book" role="img" aria-label="The book: one square per page, filled when found"></div>
+<section id="shelf">
+  <div id="book" role="img" aria-label="The book: one square for each page, red when found"></div>
   <p class="count"><b id="found">0</b> of <span id="total2">2,499</span> pages found<span id="yours"></span><span id="stale"></span></p>
-
-  <section id="mine-box" hidden>
+  <div id="mine-box" hidden>
     <h2>Your pages</h2>
     <ul id="mine"></ul>
-  </section>
+  </div>
+</section>
 
-  <section class="about">
-    <h2>What this is</h2>
-    <p>The prime on the front page holds a fine-tuned, shrunken copy of her. This book holds the original, byte for byte:
-       the file OpenAI's own sampler page loads, 2,558,085 bytes. Each page is 1,024 of them.</p>
-    <p>Page <i>k</i> becomes <i>N</i> = (<i>D</i> · 2<sup>32</sup> + <i>c</i>) · 2<sup><i>M</i></sup> + 1, where <i>D</i> is the page
-       and <i>c</i> is a counter your browser tries until <i>N</i> is prime. Because 2<sup><i>M</i></sup> is bigger than the cube root
-       of <i>N</i>, one test is also a full proof (the Brillhart–Lehmer–Selfridge N − 1 test).</p>
-    <p>Honest note: my own PC could finish every page alone in about a day. I'd rather a thousand people each carry one.
-       Any page nobody finds by <span id="backstop">January 10</span> gets finished by my PC.</p>
-    <p class="small">When the book is full, anyone can rebuild her exact file from the primes alone and check it against OpenAI's hash:
-       <code id="sha"></code></p>
-  </section>
-</main>
+<section id="notes">
+  <h2>For the curious</h2>
+  <details><summary>What is in the pages?</summary><p>The exact file that OpenAI's own poetry sampler loads: a short description of her (her 384 characters and the shape of her network), then her 638,976 weights as 32-bit numbers. 2,558,085 bytes, cut into pages of 1,024. Nothing is rounded or squeezed.</p></details>
+  <details><summary>How does a page become a prime?</summary><p>Page <i>k</i> becomes <code>N = (D · 2<sup>32</sup> + c) · 2<sup>M</sup> + 1</code>, where <code>D</code> is the page and <code>c</code> is a counter your browser tries until <i>N</i> is prime. Most values of <code>c</code> are ruled out by quick checks. A page needs about 430 real tests on average, and luck decides.</p></details>
+  <details><summary>Is each one really proven?</summary><p>Yes. Because 2<sup><i>M</i></sup> is bigger than the cube root of <i>N</i>, one test is also a full proof, by the <i>N</i> − 1 test of Brillhart, Lehmer and Selfridge. When you claim a page, a program rebuilds the number from OpenAI's file and proves it again.</p></details>
+  <details><summary>Do you need my computer?</summary><p>Honestly, no. My own PC could finish every page alone in about a day. I'd rather a thousand people each carry one. Any page nobody finds by <span id="backstop">January 10</span> gets finished by my PC.</p></details>
+  <details><summary>Is it safe to run?</summary><p>It only does arithmetic, in your browser, while this tab is open. It is not a cryptominer: there is no money in primes. It does run your processor flat out, so a laptop may warm up and its fan may spin.</p></details>
+  <details><summary>What happens when the book is full?</summary><p>Anyone can rebuild her exact file from the primes alone, and check it against the fingerprint of OpenAI's: <code id="sha"></code></p></details>
+  <details><summary>Did OpenAI agree to this?</summary><p>No. I didn't ask OpenAI, and they're not involved. The weights are theirs, copied exactly as their sampler page publishes them.</p></details>
+</section>
+<footer class="plainfoot"><p>Made by <a href="https://elijahcroft.com/">Elijah Croft</a>. <span>Not connected to OpenAI.</span></p></footer>
 <script src="config.js"></script>
 <script src="join.js"></script>
 </body>

@@ -1,37 +1,27 @@
-@font-face{font-family:"Old Standard TT";src:url(../fonts/old-standard-tt-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Old Standard TT";font-style:italic;src:url(../fonts/old-standard-tt-latin-400-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Hanken Grotesk";font-weight:600;src:url(../fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--ink:#2b0a10;--red:#d92a14;--sky:#ffb7a3;--pale:#fff1ea}
-*{box-sizing:border-box}
-html{background:linear-gradient(#ffb7a3,#fff1ea 60vh) no-repeat,#fff1ea;min-height:100%}
-body{margin:0;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
-h1,h2{font-family:"Old Standard TT",Georgia,serif;font-weight:400;line-height:1.15}
-h1{font-size:clamp(38px,8vw,64px);margin:.4em 0 .2em}
-h2{font-size:28px;margin:1.6em 0 .4em}
-a{color:var(--red)}
-.back{font-size:15px}
-.lede{font-size:20px;max-width:34em}
-.small{font-size:14px;opacity:.8}
-#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(7px,1fr));gap:2px;margin:36px 0 8px}
-@media (max-width:600px){#book{grid-template-columns:repeat(auto-fill,minmax(4px,1fr));gap:1px}}
-#book i{display:block;aspect-ratio:1;background:rgba(43,10,16,.08);border-radius:1px}
+/* The join page. Everything else comes from ../style.css. */
+body{background:linear-gradient(var(--high),var(--low) 90vh) var(--low)}
+#head{padding:clamp(72px,14vh,150px) var(--gap) clamp(32px,6vh,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+#head>p{max-width:31em;font-size:clamp(18px,1.5vw,21px);line-height:1.45;text-wrap:balance}
+#start-box,#work,#done{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,100%)}
+#done h2{font-size:clamp(30px,3.6vw,52px)}
+#done p{max-width:34em;text-wrap:balance}
+.light-row{gap:4px 18px}
+.small{font-size:15px;max-width:32em;text-wrap:balance}.warn{color:#a8180a}
+.status{font:400 clamp(22px,2vw,28px)/1.25 var(--set)}
+.meter{width:min(420px,100%);height:6px;background:#2b0a1022;border-radius:3px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--red);transition:width .4s}
+.code{font:400 18px/1.4 "Spline Sans Mono",monospace;padding:12px 18px;background:#fff9;border-radius:8px}
+.code b{font-weight:400;color:var(--red)}
+#shelf{max-width:1080px;margin:auto;padding:0 var(--gap) clamp(48px,9vh,96px)}
+#book{display:grid;grid-template-columns:repeat(63,1fr);gap:3px}
+#book i{display:block;aspect-ratio:1;background:#2b0a1016;border-radius:1px}
 #book i.f{background:var(--red)}
 #book i.me{background:var(--ink)}
-#book i.now{background:#fff;outline:2px solid var(--red);animation:pulse 1s infinite alternate}
-@keyframes pulse{to{opacity:.4}}
-.count{font-size:15px;margin:0 0 20px}
-button,.solid,.plain{font:600 16px "Hanken Grotesk",sans-serif;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block;border:2px solid var(--red)}
-.solid{background:var(--red);color:#fff}
-.plain,#stop{background:transparent;color:var(--red)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.status{font-size:20px;margin:0 0 10px}
-.meter{height:8px;background:rgba(43,10,16,.1);border-radius:4px;overflow:hidden;margin:6px 0}
-#bar{height:100%;width:0;background:var(--red);transition:width .4s}
-.code{font-family:"Spline Sans Mono",ui-monospace,monospace;background:#fff;padding:10px 14px;border-radius:8px;display:inline-block}
-.about{margin-top:60px;border-top:1px solid rgba(43,10,16,.15)}
-code{word-break:break-all;font-size:12px}
-#mine{padding-left:1.2em}
-@media (prefers-reduced-motion:reduce){#book i.now{animation:none}}
-[hidden]{display:none!important}
+#book i.now{background:#fff;outline:2px solid var(--red);animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.count{margin-top:12px;text-align:center;font-size:16px}
+#mine-box{margin-top:40px;text-align:center}#mine-box h2{font-size:clamp(26px,2.4vw,36px);margin-bottom:10px}
+#mine{display:block;width:auto;list-style:none;padding:0;margin:0}
+.plainfoot{height:auto;padding:40px var(--gap) 30px}.plainfoot p{position:static;color:inherit;text-shadow:none}
+@media(max-width:700px){#book{gap:1px}}
+@media(prefers-reduced-motion:reduce){#book i.now{animation:none}}
