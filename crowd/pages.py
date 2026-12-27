@@ -8,7 +8,9 @@ all. It is cut into pages of 1,024 bytes. Page k becomes the number
 
 where c is an odd counter and M = (bits of D*2^32) // 2 + 8, so 2^M is larger than the cube root of N.
 A page is found when some c makes N prime. Its proof is the Brillhart-Lehmer-Selfridge N-1 test
-(Theorem 5 with m = 1): one modular power with a base a for which a^((N-1)/2) = -1 mod N.
+(Theorem 5 with m = 1): one modular power with a base a for which a^((N-1)/2) = -1 mod N, plus a check that
+r^2 - 8s is not a perfect square, where (N-1)/2^M = s * 2^(M+1) + r. The check is needed because 2^M lies between
+the cube root and the square root of N.
 """
 import hashlib
 import json

@@ -7,7 +7,7 @@ becomes its own proven prime, found in volunteers' browsers.
 
 Page *k* becomes `N = (D · 2^32 + c) · 2^M + 1`, where `D` is the byte 01, *k* as two bytes, then the page;
 `M = bits(D · 2^32) // 2 + 8`; and `c` is an odd counter. Since `2^M` exceeds the cube root of `N`, one modular
-power proves it (Brillhart–Lehmer–Selfridge, Theorem 5 with m = 1). A page is about 3,700 digits.
+power plus a perfect-square check proves it (Brillhart–Lehmer–Selfridge, Theorem 5 with m = 1). A page is about 3,700 digits.
 
 | File | Does |
 |---|---|
