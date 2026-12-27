@@ -6,6 +6,9 @@ This repository contains three prime numbers. Write any of them in binary and th
 gzip file. Unzip it and you get a complete Python program with a small, trained transformer inside.
 Run the program and the prime writes text.
 
+**New, December 2026:** a [240,983-digit prime that writes poems in Chinese](https://github.com/elijahcroft/daughter-prime).
+It has a repository of its own, and you can [talk to it here](https://elijahcroft.com/prime).
+
 | | [first-prime](first-prime/) | [poetry-prime](poetry-prime/) | [whitman-ii](whitman-ii/) |
 |---|---|---|---|
 | Writes | Invented first names | Verse in the manner of Walt Whitman | The same, from a bigger poet |
