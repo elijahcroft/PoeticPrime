@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carry a page of her</title>
+<meta name="description" content="OpenAI's daughter model, every one of her 638,976 numbers, cut into 2,499 pages. Your browser turns one page into a proven prime.">
+<meta name="theme-color" content="#ffb7a3">
+<link rel="stylesheet" href="join.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">← The prime</a> · <a href="../number/">Every digit</a></p>
+
+  <h1>Carry a page of her</h1>
+  <p class="lede">OpenAI's original daughter, all 638,976 of her numbers, is cut into <b id="total">2,499</b> pages.
+     Your browser turns one page into its own proven prime. Your name goes on it.</p>
+
+  <div id="book" role="img" aria-label="The book: one square per page, filled when found"></div>
+  <p class="count"><b id="found">0</b> of <span id="total2">2,499</span> pages found<span id="yours"></span><span id="stale"></span></p>
+
+  <section id="start-box">
+    <button id="start" class="solid" disabled>Find a page</button>
+    <p class="small">Takes a few minutes on a laptop. Uses your processor flat out while this tab is open, and nothing else.
+       Nothing is sent anywhere unless you claim your page. This is not a cryptominer: there is no money in primes.</p>
+    <p id="phone" class="small" hidden>On a phone this drains the battery and gets warm. Tap again if you're sure.</p>
+  </section>
+
+  <section id="work" hidden>
+    <p class="status" id="status">Opening a page…</p>
+    <div class="meter"><div id="bar"></div></div>
+    <p class="small" id="detail"></p>
+    <button id="stop">Stop</button>
+  </section>
+
+  <section id="done" hidden>
+    <h2>Page <span id="d-page"></span> is a prime now.</h2>
+    <p>A <b id="d-digits"></b>-digit number, proven prime in your browser after <span id="d-tests"></span> tries.
+       It holds <span id="d-what"></span>.</p>
+    <p class="small">To put your name on it, send the counter below. Anyone can check it in seconds, so it can't be faked.</p>
+    <p class="code">page <b id="d-page2"></b> · c = <b id="d-c"></b></p>
+    <div class="row">
+      <a id="claim-gh" class="solid" target="_blank" rel="noopener">Claim with GitHub</a>
+      <a id="claim-mail" class="plain">Claim by email</a>
+      <button id="again" class="plain">Find another</button>
+    </div>
+    <p class="small">Saved in this browser too, so you won't lose it.</p>
+  </section>
+
+  <section id="mine-box" hidden>
+    <h2>Your pages</h2>
+    <ul id="mine"></ul>
+  </section>
+
+  <section class="about">
+    <h2>What this is</h2>
+    <p>The prime on the front page holds a fine-tuned, shrunken copy of her. This book holds the original, byte for byte:
+       the file OpenAI's own sampler page loads, 2,558,085 bytes. Each page is 1,024 of them.</p>
+    <p>Page <i>k</i> becomes <i>N</i> = (<i>D</i> · 2<sup>32</sup> + <i>c</i>) · 2<sup><i>M</i></sup> + 1, where <i>D</i> is the page
+       and <i>c</i> is a counter your browser tries until <i>N</i> is prime. Because 2<sup><i>M</i></sup> is bigger than the cube root
+       of <i>N</i>, one test is also a full proof (the Brillhart–Lehmer–Selfridge N − 1 test).</p>
+    <p>Honest note: my own PC could finish every page alone in about a day. I'd rather a thousand people each carry one.
+       Any page nobody finds by <span id="backstop">January 10</span> gets finished by my PC.</p>
+    <p class="small">When the book is full, anyone can rebuild her exact file from the primes alone and check it against OpenAI's hash:
+       <code id="sha"></code></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="join.js"></script>
+</body>
+</html>
