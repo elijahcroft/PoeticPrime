@@ -81,6 +81,8 @@
     if (!f) return !m ? 'not found yet' : m.sent ? 'sent, waiting to be checked' : canSend() ? 'found here, not sent yet'
       : m.copied ? 'line copied: it goes up once it reaches whoever shared this page' : 'not on the wall yet: send its line';
     if (m && m.c !== f.c) return 'someone else claimed it first';
+    if (m && f.via === 'name') return 'on the wall, signed by you, ' + f.by;    // the finder, once it's added
+    if (m && f.via === 'github') return 'on the wall, signed by you, @' + f.by + ' on GitHub ✓';
     if (f.via === 'github') return 'signed by @' + f.by + ' on GitHub ✓';
     if (f.via === 'name') return 'signed by ' + f.by;
     if (f.by === 'seed') return 'found by the project';
